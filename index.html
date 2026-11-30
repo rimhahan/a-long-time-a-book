@@ -106,20 +106,26 @@ footer:before{left:9px;right:9px}
 <section id="books"><div class="products" id="product-grid"></div></section>
 <section id="information" class="page"><h2>INFORMATION</h2><p>A LONG TIME A BOOK IS AN INDEPENDENT BOOKSHOP FOR OLD AND SECONDHAND BOOKS.</p><p>WE SELECT BOOKS FOR THEIR STORIES, IDEAS AND THE THINGS THEY CONTINUE TO SAY.</p><p>EVERY BOOK HAS A PAST. WE HOPE IT FINDS A NEW READER.</p></section>
 <section id="notice" class="page"><h2>NOTICE</h2><p>ALL BOOKS ARE PRE-OWNED UNLESS OTHERWISE NOTED.</p><p>PLEASE NOTE THAT SIGNS OF AGE, WEAR, DISCOLORATION OR MARKINGS MAY BE PRESENT.</p><p>PLEASE CHECK THE CONDITION DETAILS OF EACH BOOK BEFORE ORDERING.</p></section>
-<section class="detail" id="detail"><button class="back" id="back">← BACK TO BOOKS</button><div class="detail-layout"><div class="gallery"><div class="gallery-image" id="detail-cover"></div><div class="gallery-image"><div class="book cream"><span class="bk-top">A LONG TIME A BOOK</span><span class="bk-title">INSIDE<br>THE BOOK</span><span class="bk-foot">DETAIL IMAGE</span></div></div></div><div class="detail-info"><h1 id="detail-title"></h1><div class="detail-price" id="detail-price"></div><div class="shipping">Shipping calculated at checkout.</div><div class="description">A SELECTED BOOK WITH STORIES AND IDEAS WORTH SHARING. THIS COPY HAS ITS OWN HISTORY AND SIGNS OF USE. PLEASE REVIEW THE CONDITION DETAILS BEFORE ORDERING.</div><div class="description">SELECTED BY A LONG TIME A BOOK.</div><div class="specs"><div class="spec-row"><span>발행일</span><span id="year">TO BE UPDATED</span></div><div class="spec-row"><span>출판사</span><span>TO BE UPDATED</span></div><div class="spec-row"><span>크기</span><span>148 × 210 MM</span></div><div class="spec-row"><span>페이지수</span><span>TO BE UPDATED</span></div><div class="spec-row"><span>제본</span><span>무선제본</span></div><div class="spec-row"><span>상태</span><span>A</span></div><div class="spec-row"><span>ISBN</span><span>TO BE UPDATED</span></div></div><button class="add-cart" id="add-cart">ADD TO CART</button></div></div></section>
+<section class="detail" id="detail"><button class="back" id="back">← BACK TO BOOKS</button><div class="detail-layout"><div class="gallery"><div class="gallery-image" id="detail-cover"></div><div class="gallery-image"><div class="book cream"><span class="bk-top">A LONG TIME A BOOK</span><span class="bk-title">INSIDE<br>THE BOOK</span><span class="bk-foot">DETAIL IMAGE</span></div></div></div><div class="detail-info"><h1 id="detail-title"></h1><div class="detail-price" id="detail-price"></div><div class="shipping">Shipping calculated at checkout.</div><div class="description">A SELECTED BOOK WITH STORIES AND IDEAS WORTH SHARING. THIS COPY HAS ITS OWN HISTORY AND SIGNS OF USE. PLEASE REVIEW THE CONDITION DETAILS BEFORE ORDERING.</div><div class="description">SELECTED BY A LONG TIME A BOOK.</div><div class="specs">
+  <div class="spec-row" id="author-row"><span>저자</span><span id="author"></span></div>
+  <div class="spec-row" id="translator-row"><span>역자</span><span id="translator"></span></div>
+  <div class="spec-row" id="publisher-row"><span>출판사</span><span id="publisher"></span></div>
+  <div class="spec-row" id="year-row"><span>출판연도</span><span id="year"></span></div>
+  <div class="spec-row" id="condition-row"><span>상태</span><span id="condition"></span></div>
+</div><button class="add-cart" id="add-cart">ADD TO CART</button></div></div></section>
 </main>
 <footer><div>INSTAGRAM @ALONGTIMEABOOK</div></footer>
 <div class="overlay" id="overlay"><div class="dialog"><button class="close" id="close">CLOSE</button><div id="dialog-content"></div></div></div>
 <script>
 const products=[
-['데카르트, 이성과 의심의 계보','24,000원','cream','OLD<br>BOOKS','1987','images/book-01.jpg'],
-['비극의 탄생–이 사람을 보라 ','18,000원','yellow','BOOK<br>PLATES','1994','images/book-02.jpg'],
-['꿈의 해석','32,000원','white','TO<br>HOLD','1997'],
-['영원히 아름다운 것만 만나기를','22,000원','white','TO<br>HOLD','1998'],
-['나를 똑바로 봐','36,000원','white','BOOKS',''],
-['대답없는 사랑','32,000원','blue','FOUND<br>OBJECTS',''],
-['상어가 사람이라면','27,000원','green','A BOOK',''],
-['낯설게 하기의 즐거움','SOLD OUT','red','THE<br>PAST<br>IS NOW','']
+  {title:'데카르트, 이성과 의심의 계보', price:'24,000원', color:'cream', cover:'OLD<br>BOOKS', year:'1987', image:'images/book-01.jpg', author:'', translator:'', publisher:'', condition:''},
+  {title:'비극의 탄생–이 사람을 보라 ', price:'18,000원', color:'yellow', cover:'BOOK<br>PLATES', year:'1994', image:'images/book-02.jpg', author:'', translator:'', publisher:'', condition:''},
+  {title:'꿈의 해석', price:'32,000원', color:'white', cover:'TO<br>HOLD', year:'1997', image:'', author:'', translator:'', publisher:'', condition:''},
+  {title:'영원히 아름다운 것만 만나기를', price:'22,000원', color:'white', cover:'TO<br>HOLD', year:'1998', image:'', author:'', translator:'', publisher:'', condition:''},
+  {title:'나를 똑바로 봐', price:'36,000원', color:'white', cover:'BOOKS', year:'', image:'', author:'', translator:'', publisher:'', condition:''},
+  {title:'대답없는 사랑', price:'32,000원', color:'blue', cover:'FOUND<br>OBJECTS', year:'', image:'', author:'', translator:'', publisher:'', condition:''},
+  {title:'상어가 사람이라면', price:'27,000원', color:'green', cover:'A BOOK', year:'', image:'', author:'', translator:'', publisher:'', condition:''},
+  {title:'낯설게 하기의 즐거움', price:'SOLD OUT', color:'red', cover:'THE<br>PAST<br>IS NOW', year:'', image:'', author:'', translator:'', publisher:'', condition:''}
 ];
 const mobileDrawer=document.getElementById('mobile-drawer');
 const mobileBackdrop=document.getElementById('mobile-drawer-backdrop');
@@ -131,13 +137,18 @@ mobileBackdrop.onclick=closeMobileMenu;
 document.querySelectorAll('.mobile-drawer [data-section]').forEach(b=>b.addEventListener('click',()=>{closeMobileMenu();showSection(b.dataset.section)}));
 document.querySelectorAll('[data-mobile-action="cart"]').forEach(b=>b.addEventListener('click',()=>{closeMobileMenu();renderCart()}));
 document.querySelectorAll('[data-mobile-action="login"]').forEach(b=>b.addEventListener('click',()=>{closeMobileMenu();openLogin()}));
-document.getElementById('mobile-search-form').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('mobile-search-input').value.trim().toLowerCase();closeMobileMenu();showSection('books');[...grid.children].forEach((el,i)=>el.style.display=products[i][0].toLowerCase().includes(q)?'block':'none')});
+document.getElementById('mobile-search-form').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('mobile-search-input').value.trim().toLowerCase();closeMobileMenu();showSection('books');[...grid.children].forEach((el,i)=>el.style.display=products[i].title.toLowerCase().includes(q)?'block':'none')});
 const grid=document.getElementById('product-grid');
 let cart=new Map(),active=0;
-products.forEach((p,i)=>{let el=document.createElement('article');el.className='item';const cover=p[5]?`<img src="${p[5]}" alt="${p[0]}">`:`<div class="book ${p[2]}"><span class="bk-top">A LONG TIME A BOOK</span><span class="bk-title">${p[3]}</span><span class="bk-foot">SELECTED BOOKS<br>${String(i+1).padStart(2,'0')}</span></div>`;el.innerHTML=`<div class="photo">${cover}</div><div class="item-info">${p[0]}<span class="${p[1]==='SOLD OUT'?'sold':'price'}">${p[1]}</span></div>`;el.onclick=()=>openDetail(i);grid.appendChild(el)});
+products.forEach((p,i)=>{let el=document.createElement('article');el.className='item';const cover=p.image?`<img src="${p.image}" alt="${p.title}">`:`<div class="book ${p.color}"><span class="bk-top">A LONG TIME A BOOK</span><span class="bk-title">${p.cover}</span><span class="bk-foot">SELECTED BOOKS<br>${String(i+1).padStart(2,'0')}</span></div>`;el.innerHTML=`<div class="photo">${cover}</div><div class="item-info">${p.title}<span class="${p.price==='SOLD OUT'?'sold':'price'}">${p.price}</span></div>`;el.onclick=()=>openDetail(i);grid.appendChild(el)});
 function showSection(id){document.getElementById('detail').classList.remove('show');['books','information','notice'].forEach(k=>document.getElementById(k).style.display=k===id?'block':'none');window.scrollTo(0,0)}
 document.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>showSection(b.dataset.section));
-function openDetail(i){active=i;let p=products[i];document.getElementById('detail-title').textContent=p[0];document.getElementById('detail-price').textContent=p[1];document.getElementById('year').textContent=p[4]||'TO BE UPDATED';document.getElementById('detail-cover').innerHTML=p[5]?`<img src="${p[5]}" alt="${p[0]}">`:`<div class="book ${p[2]}"><span class="bk-top">A LONG TIME A BOOK</span><span class="bk-title">${p[3]}</span><span class="bk-foot">SELECTED BOOKS</span></div>`;['books','information','notice'].forEach(k=>document.getElementById(k).style.display='none');document.getElementById('detail').classList.add('show');window.scrollTo(0,0)}
+function openDetail(i){active=i;let p=products[i];document.getElementById('detail-title').textContent=p.title;document.getElementById('detail-price').textContent=p.price;document.getElementById('year').textContent=p.year||'';
+['author','translator','publisher','year','condition'].forEach(key=>{
+  const value=p[key]||'';
+  document.getElementById(key).textContent=value;
+  document.getElementById(key+'-row').style.display=value?'':'none';
+});document.getElementById('detail-cover').innerHTML=p.image?`<img src="${p.image}" alt="${p.title}">`:`<div class="book ${p.color}"><span class="bk-top">A LONG TIME A BOOK</span><span class="bk-title">${p.cover}</span><span class="bk-foot">SELECTED BOOKS</span></div>`;['books','information','notice'].forEach(k=>document.getElementById(k).style.display='none');document.getElementById('detail').classList.add('show');window.scrollTo(0,0)}
 document.getElementById('back').onclick=()=>showSection('books');
 const overlay=document.getElementById('overlay'),content=document.getElementById('dialog-content');
 function modal(html){content.innerHTML=html;overlay.classList.add('open')}
@@ -146,8 +157,8 @@ document.getElementById('close').onclick=closeModal;overlay.onclick=e=>{if(e.tar
 function updateCartCount(){let n=[...cart.values()].reduce((a,b)=>a+b,0);document.getElementById('cart-count').textContent=n;document.getElementById('mobile-cart-count').textContent=n}
 function renderCart(){
 let entries=[...cart.entries()];
-let body=entries.length?entries.map(([i,q])=>`<div class="line"><div><strong>${products[i][0]}</strong><br>${products[i][1]}<br><button data-dec="${i}">−</button> ${q} <button data-inc="${i}">+</button></div><button data-remove="${i}">REMOVE</button></div>`).join(''):'<p>YOUR CART IS EMPTY.</p>';
-let total=entries.reduce((sum,[i,q])=>sum+(parseInt(products[i][1].replace(/[^\d]/g,''))||0)*q,0);
+let body=entries.length?entries.map(([i,q])=>`<div class="line"><div><strong>${products[i].title}</strong><br>${products[i].price}<br><button data-dec="${i}">−</button> ${q} <button data-inc="${i}">+</button></div><button data-remove="${i}">REMOVE</button></div>`).join(''):'<p>YOUR CART IS EMPTY.</p>';
+let total=entries.reduce((sum,[i,q])=>sum+(parseInt(products[i].price.replace(/[^\d]/g,''))||0)*q,0);
 modal(`<h3>CART (${entries.reduce((s,[i,q])=>s+q,0)})</h3>${body}<div class="line"><strong>SUBTOTAL</strong><strong>₩${total.toLocaleString('ko-KR')} KRW</strong></div><p class="muted">CHECKOUT AND PAYMENT ARE NOT CONNECTED IN THIS PREVIEW.</p>`);
 content.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{let i=+b.dataset.inc;cart.set(i,(cart.get(i)||0)+1);updateCartCount();renderCart()});
 content.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{let i=+b.dataset.dec,q=(cart.get(i)||0)-1;if(q<=0)cart.delete(i);else cart.set(i,q);updateCartCount();renderCart()});
@@ -157,9 +168,9 @@ document.querySelector('[data-action="search"]').onclick=()=>modal('<h3>SEARCH</
 function openLogin(){modal('<h3>LOGIN</h3><form id="login-form"><label>EMAIL</label><input type="email" id="login-email" placeholder="EMAIL ADDRESS" required><label>PASSWORD</label><input type="password" id="login-password" placeholder="PASSWORD" required><button class="primary" type="submit">LOGIN</button></form><p class="muted">ACCOUNT AUTHENTICATION IS NOT CONNECTED YET. THIS FORM IS A FRONT-END PREVIEW ONLY; PASSWORDS ARE NOT SAVED OR SENT.</p>')}
 document.querySelector('[data-action="login"]').onclick=openLogin;
 document.querySelector('[data-action="cart"]').onclick=renderCart;
-document.getElementById('add-cart').onclick=()=>{if(products[active][1]==='SOLD OUT')return;cart.set(active,(cart.get(active)||0)+1);updateCartCount();document.getElementById('add-cart').textContent='ADDED TO CART'};
+document.getElementById('add-cart').onclick=()=>{if(products[active].price==='SOLD OUT')return;cart.set(active,(cart.get(active)||0)+1);updateCartCount();document.getElementById('add-cart').textContent='ADDED TO CART'};
 document.addEventListener('click',e=>{
- if(e.target?.id==='search-go'){let q=document.getElementById('search-input').value.trim().toLowerCase();closeModal();showSection('books');[...grid.children].forEach((el,i)=>el.style.display=products[i][0].toLowerCase().includes(q)?'block':'none')}
+ if(e.target?.id==='search-go'){let q=document.getElementById('search-input').value.trim().toLowerCase();closeModal();showSection('books');[...grid.children].forEach((el,i)=>el.style.display=products[i].title.toLowerCase().includes(q)?'block':'none')}
  if(e.target?.id==='search-reset'){closeModal();showSection('books');[...grid.children].forEach(el=>el.style.display='block')}
 });
 document.addEventListener('submit',e=>{if(e.target.id==='login-form'){e.preventDefault();modal('<h3>LOGIN UNAVAILABLE</h3><p>THE LOGIN INTERFACE IS READY, BUT REAL ACCOUNT SIGN-IN REQUIRES AN AUTHENTICATION SERVICE OR SERVER.</p>')}});
