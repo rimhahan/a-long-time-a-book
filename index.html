@@ -21,7 +21,7 @@ nav button:hover,.tools button:hover{opacity:.55}
 .mobile-drawer{display:none}
 .products{padding:21px 14px 50px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;row-gap:13px}
 .item{min-width:0;cursor:pointer}
-.photo{width:100%;aspect-ratio:1;background:#e8e8e8;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.photo{width:100%;aspect-ratio:1;background:#fff;display:flex;justify-content:center;align-items:center;overflow:hidden}.photo img,.gallery-image img{width:100%;height:100%;object-fit:contain;display:block}
 .book{position:relative;width:51%;height:73%;background:#d5c49b;box-shadow:9px 9px 0 #0003,2px 2px 5px #0002;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5% 4%;color:#a7462e;text-align:center;transition:transform .28s ease}
 .item:hover .book{transform:scale(1.055)}
 .book:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#00000012}
@@ -105,8 +105,8 @@ footer:before{left:9px;right:9px}
 <div class="overlay" id="overlay"><div class="dialog"><button class="close" id="close">CLOSE</button><div id="dialog-content"></div></div></div>
 <script>
 const products=[
-['OLD BOOKS — VOL. 01','₩24,000 KRW','cream','OLD<br>BOOKS','1987'],
-['BOOKPLATES','₩18,000 KRW','yellow','BOOK<br>PLATES','1994'],
+['OLD BOOKS — VOL. 01','₩24,000 KRW','cream','OLD<br>BOOKS','1987','images/book-01.jpg'],
+['BOOKPLATES','₩18,000 KRW','yellow','BOOK<br>PLATES','1994','images/book-02.jpg'],
 ['TO HAVE & TO HOLD: 01','₩32,000 KRW','white','TO<br>HOLD','1997'],
 ['TO HAVE & TO HOLD: 02','₩22,000 KRW','white','TO<br>HOLD','1998'],
 ['A LONG TIME A BOOK — TEE (WHITE)','₩36,000 KRW','white','BOOKS',''],
@@ -127,10 +127,10 @@ document.querySelectorAll('[data-mobile-action="login"]').forEach(b=>b.addEventL
 document.getElementById('mobile-search-form').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('mobile-search-input').value.trim().toLowerCase();closeMobileMenu();showSection('books');[...grid.children].forEach((el,i)=>el.style.display=products[i][0].toLowerCase().includes(q)?'block':'none')});
 const grid=document.getElementById('product-grid');
 let cart=new Map(),active=0;
-products.forEach((p,i)=>{let el=document.createElement('article');el.className='item';el.innerHTML=`<div class="photo"><div class="book ${p[2]}"><span class="bk-top">A LONG TIME A BOOK</span><span class="bk-title">${p[3]}</span><span class="bk-foot">SELECTED BOOKS<br>${String(i+1).padStart(2,'0')}</span></div></div><div class="item-info">${p[0]}<span class="${p[1]==='SOLD OUT'?'sold':'price'}">${p[1]}</span></div>`;el.onclick=()=>openDetail(i);grid.appendChild(el)});
+products.forEach((p,i)=>{let el=document.createElement('article');el.className='item';const cover=p[5]?`<img src="${p[5]}" alt="${p[0]}">`:`<div class="book ${p[2]}"><span class="bk-top">A LONG TIME A BOOK</span><span class="bk-title">${p[3]}</span><span class="bk-foot">SELECTED BOOKS<br>${String(i+1).padStart(2,'0')}</span></div>`;el.innerHTML=`<div class="photo">${cover}</div><div class="item-info">${p[0]}<span class="${p[1]==='SOLD OUT'?'sold':'price'}">${p[1]}</span></div>`;el.onclick=()=>openDetail(i);grid.appendChild(el)});
 function showSection(id){document.getElementById('detail').classList.remove('show');['books','information','notice'].forEach(k=>document.getElementById(k).style.display=k===id?'block':'none');window.scrollTo(0,0)}
 document.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>showSection(b.dataset.section));
-function openDetail(i){active=i;let p=products[i];document.getElementById('detail-title').textContent=p[0];document.getElementById('detail-price').textContent=p[1];document.getElementById('year').textContent=p[4]||'TO BE UPDATED';document.getElementById('detail-cover').innerHTML=`<div class="book ${p[2]}"><span class="bk-top">A LONG TIME A BOOK</span><span class="bk-title">${p[3]}</span><span class="bk-foot">SELECTED BOOKS</span></div>`;['books','information','notice'].forEach(k=>document.getElementById(k).style.display='none');document.getElementById('detail').classList.add('show');window.scrollTo(0,0)}
+function openDetail(i){active=i;let p=products[i];document.getElementById('detail-title').textContent=p[0];document.getElementById('detail-price').textContent=p[1];document.getElementById('year').textContent=p[4]||'TO BE UPDATED';document.getElementById('detail-cover').innerHTML=p[5]?`<img src="${p[5]}" alt="${p[0]}">`:`<div class="book ${p[2]}"><span class="bk-top">A LONG TIME A BOOK</span><span class="bk-title">${p[3]}</span><span class="bk-foot">SELECTED BOOKS</span></div>`;['books','information','notice'].forEach(k=>document.getElementById(k).style.display='none');document.getElementById('detail').classList.add('show');window.scrollTo(0,0)}
 document.getElementById('back').onclick=()=>showSection('books');
 const overlay=document.getElementById('overlay'),content=document.getElementById('dialog-content');
 function modal(html){content.innerHTML=html;overlay.classList.add('open')}
